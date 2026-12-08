@@ -1,0 +1,6 @@
+{
+  "name": "NutriFit AI",
+  "description": "AI-powered personalized nutrition, 7-day diet planning, fitness tracking, and wellness assistant for Android.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

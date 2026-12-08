@@ -1,0 +1,242 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User biometrics, fitness goals, dietary preferences, INR budget, health conditions, workout schedule, and computed macro targets.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "age": { "type": "integer" },
+        "gender": { "type": "string", "enum": ["MALE", "FEMALE", "OTHER"] },
+        "currentWeightKg": { "type": "number" },
+        "heightCm": { "type": "number" },
+        "targetWeightKg": { "type": "number" },
+        "activityLevel": { "type": "string", "enum": ["SEDENTARY", "MODERATE", "ACTIVE"] },
+        "fitnessExperience": { "type": "string", "enum": ["BEGINNER", "INTERMEDIATE", "ADVANCED"] },
+        "fitnessGoal": {
+          "type": "string",
+          "enum": [
+            "WEIGHT_LOSS",
+            "MUSCLE_GAIN",
+            "HEALTHY_WEIGHT_GAIN",
+            "MAINTENANCE",
+            "BODY_RECOMPOSITION",
+            "GENERAL_HEALTH",
+            "SPORTS_PERFORMANCE"
+          ]
+        },
+        "foodPreference": {
+          "type": "string",
+          "enum": ["VEGETARIAN", "NON_VEGETARIAN", "VEGAN", "EGGETARIAN", "KETO", "NO_PREFERENCE"]
+        },
+        "foodCultures": { "type": "array" },
+        "preferredStaples": { "type": "array" },
+        "budgetTier": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH"] },
+        "dailyBudgetInr": { "type": "integer" },
+        "healthConditions": { "type": "array" },
+        "customConditions": { "type": "string" },
+        "allergies": { "type": "array" },
+        "workoutDays": { "type": "array" },
+        "workoutTime": { "type": "string" },
+        "workoutType": { "type": "string" },
+        "workoutDurationMin": { "type": "integer" },
+        "preferredLanguage": { "type": "string", "enum": ["EN", "TE", "HI"] },
+        "themePreference": { "type": "string", "enum": ["SYSTEM", "DARK", "LIGHT"] },
+        "onboardingCompleted": { "type": "boolean" },
+        "dailyCalorieTarget": { "type": "integer" },
+        "proteinTargetG": { "type": "integer" },
+        "carbsTargetG": { "type": "integer" },
+        "fatTargetG": { "type": "integer" },
+        "waterTargetMl": { "type": "integer" },
+        "mealRemindersEnabled": { "type": "boolean" },
+        "waterRemindersEnabled": { "type": "boolean" },
+        "workoutRemindersEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "displayName", "onboardingCompleted", "createdAt", "updatedAt"]
+    },
+    "DietPlanRecord": {
+      "title": "DietPlanRecord",
+      "description": "Personalized 7-day diet plan with deterministically validated meals, ingredients, and weekly INR cost.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "goal": { "type": "string" },
+        "dailyCalorieTarget": { "type": "integer" },
+        "plannedAvgCalories": { "type": "integer" },
+        "language": { "type": "string", "enum": ["EN", "TE", "HI"] },
+        "budgetTier": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH"] },
+        "estimatedWeeklyCostInr": { "type": "integer" },
+        "activePlan": { "type": "boolean" },
+        "days": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "goal", "dailyCalorieTarget", "days", "createdAt", "updatedAt"]
+    },
+    "DailyLog": {
+      "title": "DailyLog",
+      "description": "Daily calories, macros, water intake, completed/skipped meals, photo scanner logs, and workout completion.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "waterMl": { "type": "integer" },
+        "caloriesConsumed": { "type": "integer" },
+        "proteinConsumedG": { "type": "number" },
+        "carbsConsumedG": { "type": "number" },
+        "fatConsumedG": { "type": "number" },
+        "completedMealIds": { "type": "array" },
+        "skippedMealIds": { "type": "array" },
+        "loggedEntries": { "type": "array" },
+        "workoutCompleted": { "type": "boolean" },
+        "workoutMinutes": { "type": "integer" },
+        "workoutType": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "waterMl", "caloriesConsumed", "createdAt", "updatedAt"]
+    },
+    "WeightLog": {
+      "title": "WeightLog",
+      "description": "Body weight measurement entry for progress charts.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "weightKg": { "type": "number" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "weightKg", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Contextual AI nutrition coach message with optional web citations.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "text": { "type": "string" },
+        "citations": { "type": "array" },
+        "flagged": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "text", "createdAt", "updatedAt"]
+    },
+    "FoodItem": {
+      "title": "FoodItem",
+      "description": "Nutrition database record grounded in IFCT or USDA FoodData Central per 100g.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "category": { "type": "string", "enum": ["GRAINS", "VEGETABLES", "FRUITS", "DAIRY", "PROTEIN", "NUTS_SEEDS", "OTHER"] },
+        "servingSizeG": { "type": "number" },
+        "householdMeasure": { "type": "string" },
+        "caloriesPer100g": { "type": "number" },
+        "proteinPer100g": { "type": "number" },
+        "carbsPer100g": { "type": "number" },
+        "fatPer100g": { "type": "number" },
+        "fiberPer100g": { "type": "number" },
+        "estimatedCostInrPer100g": { "type": "number" },
+        "dataSource": { "type": "string", "enum": ["IFCT", "USDA", "ADMIN", "AI_ESTIMATE"] },
+        "sourceId": { "type": "string" },
+        "verificationStatus": { "type": "string", "enum": ["VERIFIED", "PENDING_REVIEW", "ESTIMATED"] },
+        "dietTags": { "type": "array" },
+        "allergenTags": { "type": "array" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "category", "caloriesPer100g", "proteinPer100g", "carbsPer100g", "fatPer100g", "fiberPer100g", "dataSource", "verificationStatus", "createdBy", "createdAt", "updatedAt"]
+    },
+    "PublicRecipe": {
+      "title": "PublicRecipe",
+      "description": "Admin-curated healthy recipe and nutrition guidance item.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "culture": { "type": "string" },
+        "summary": { "type": "string" },
+        "calories": { "type": "integer" },
+        "proteinG": { "type": "number" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "culture", "summary", "calories", "proteinG", "createdBy", "createdAt", "updatedAt"]
+    },
+    "ReportedAiResponse": {
+      "title": "ReportedAiResponse",
+      "description": "User-reported AI response or unverified food flag submitted for admin review.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "reportType": { "type": "string", "enum": ["AI_RESPONSE", "FOOD_VERIFICATION"] },
+        "prompt": { "type": "string" },
+        "responseText": { "type": "string" },
+        "reason": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "REVIEWED", "DISMISSED"] },
+        "adminNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "reportType", "responseText", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Server-enforced admin role marker keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["ADMIN"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user nutrition profile and preferences"
+    },
+    "/users/{userId}/diet_plans/{planId}": {
+      "schema": { "$ref": "#/entities/DietPlanRecord" },
+      "description": "User's generated and saved 7-day diet plans"
+    },
+    "/users/{userId}/daily_logs/{dateKey}": {
+      "schema": { "$ref": "#/entities/DailyLog" },
+      "description": "User's daily calorie, water, meal, and workout logs"
+    },
+    "/users/{userId}/weight_logs/{logId}": {
+      "schema": { "$ref": "#/entities/WeightLog" },
+      "description": "User's body weight history logs"
+    },
+    "/users/{userId}/chat_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "User's AI nutrition coach conversation history"
+    },
+    "/food_items/{foodId}": {
+      "schema": { "$ref": "#/entities/FoodItem" },
+      "description": "Global verified IFCT/USDA and admin-curated food nutrition catalog"
+    },
+    "/recipes/{recipeId}": {
+      "schema": { "$ref": "#/entities/PublicRecipe" },
+      "description": "Public healthy recipes and fitness nutrition guides managed by admins"
+    },
+    "/reported_ai_responses/{reportId}": {
+      "schema": { "$ref": "#/entities/ReportedAiResponse" },
+      "description": "Flagged AI responses and unverified food entries queued for admin review"
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Protected admin role lookup documents"
+    }
+  }
+}

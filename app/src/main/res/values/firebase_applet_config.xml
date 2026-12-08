@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<resources>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-nutrifit-7e94d1ec-369f-4e28-9f5e-e590cbfb9b70</string>
+    <string name="recaptcha_site_key" translatable="false">6LfRE0IuAAAAAInGhtvjZpNAI7n-LoTb8h8bRyCz</string>
+</resources>
